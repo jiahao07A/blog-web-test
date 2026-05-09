@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ece9e1;
+  --ink: #1c1b19;
+  --muted: #524e46;
+  --accent: #bf4c2f;
+  --accent-soft: #db8e62;
+  --panel: #f6f1e8;
+  --line: rgba(28, 27, 25, 0.12);
+  --hero-glow: rgba(221, 138, 91, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 18%, var(--hero-glow) 0 20%, transparent 42%),
+    radial-gradient(circle at 81% 7%, rgba(76, 125, 104, 0.24) 0 17%, transparent 44%),
+    linear-gradient(180deg, #f3efe8 0%, var(--bg) 42%, #e6e0d3 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 86%, white 14%);
+  backdrop-filter: blur(3px);
+  border-radius: 22px;
+}
+
+.anchor-link {
+  margin-left: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-size: 0.85em;
+}
+
+h2:hover .anchor-link,
+h3:hover .anchor-link {
+  opacity: 1;
+}
+
+.prose pre {
+  border-radius: 14px;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.prose ul,
+.prose ol {
+  margin-top: 1.2rem;
+  padding-left: 1.4rem;
+  color: var(--muted);
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  body {
+    background-size: 170% 170%;
+  }
+}

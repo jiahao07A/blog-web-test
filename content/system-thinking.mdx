@@ -1,0 +1,48 @@
+---
+title: "将博客做成一个长期可维护的设计系统"
+description: "从视觉语言、组件抽象到内容结构，拆解个人博客如何兼顾表达力与可维护性。"
+date: "2026-05-08"
+tags:
+  - 设计系统
+  - 工程化
+  - 博客
+cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"
+featured: true
+---
+
+## 为什么个人博客也需要系统化
+
+大多数博客死于两件事：
+
+1. 风格不可持续，写三篇就疲惫。
+2. 技术债太重，每次发文都像一次重构。
+
+把博客当作长期产品，而不是一次性作品，可以显著降低维护摩擦。
+
+## 三层架构
+
+### 1) 内容层
+
+- 使用 MDX 管理文章
+- frontmatter 统一约束字段
+- 用适配器隔离未来 CMS 迁移
+
+### 2) 组件层
+
+- 布局、排版、导航组件独立
+- 交互组件只处理行为，不夹杂内容逻辑
+
+### 3) 表达层
+
+- 通过 design tokens 统一色彩、间距、边框和动效节奏
+- 用少量高质量动画替代大量碎片化微动效
+
+## 一个简单例子
+
+```tsx
+export function Callout({ children }: { children: React.ReactNode }) {
+  return <aside className="card border-l-4 border-[var(--accent)] p-4">{children}</aside>;
+}
+```
+
+关键不在于“炫”，而是“可复用”。
